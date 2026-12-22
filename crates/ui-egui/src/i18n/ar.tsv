@@ -3559,7 +3559,6 @@ digits	Devanagari	الديفاناغارية
 	Discard Recovered Documents	تجاهل المستندات المستردة
 	Discard White Overprint in Output	تجاهل الطباعة الفوقية البيضاء في الإخراج
 @msgplural	Discarded {n} recovered document|Discarded {n} recovered documents	تم تجاهل {n} مستند مسترد|تم تجاهل {n} مستند مسترد|تم تجاهل {n} مستندين مستردين|تم تجاهل {n} مستندات مستردة|تم تجاهل {n} مستندًا مستردًا|تم تجاهل {n} مستند مسترد
-	Discord	Discord
 	Discretionary Hyphen	واصلة اختيارية
 	Discretionary Ligatures	حروف مركبة اختيارية
 	Dismiss	تجاهل
@@ -5519,17 +5518,11 @@ mark-style	Japanese	ياباني
 @msg	job {job} no longer applies: its document, image or image placement changed, so generate again	لم تعد المهمة {job} سارية: تغيّر مستندها أو صورتها أو موضع الصورة، لذا أعد الإنشاء
 	Join	ربط
 @msg	join needs open paths	يحتاج الربط إلى مسارات مفتوحة
-	Join Our Discord	انضم إلى ديسكورد
-	Join our Discord	انضم إلى ديسكورد
 	Join Point Text	ربط النص النقطي
-	Join the ArtCraft community on Discord (discord.gg/artcraft)	انضم إلى مجتمع ArtCraft على ديسكورد (discord.gg/artcraft)
-	Join the ArtCraft Discord	انضم إلى خادم ArtCraft على Discord
-	Join the ArtCraft Discord…	الانضمام إلى Discord الخاص بـ ArtCraft…
 	Join the lines of each paragraph	ربط أسطر كل فقرة
 	Join to Open Path Ends	الربط بأطراف المسارات المفتوحة
 	Join Tool	أداة الربط
 @msg	join two different paths	اربط مسارين مختلفين
-	Join us on Discord	انضم إلينا على Discord
 @msg	Join: a subpath went missing	الربط: فُقد مسار فرعي
 	Joins	الوصلات
 	Joins:	الوصلات:

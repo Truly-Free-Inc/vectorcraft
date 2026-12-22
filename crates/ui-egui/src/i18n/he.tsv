@@ -3741,7 +3741,6 @@ digits	Devanagari	דוונאגרי
 @msg	Discarded {_1} recovered document(s)	בוטלו {_1} מסמכים משוחזרים
 @msgplural	Discarded {n} recovered document|Discarded {n} recovered documents	בוטל {n} מסמך משוחזר|בוטלו {n} מסמכים משוחזרים|בוטלו {n} מסמכים משוחזרים
 	Discarded {} recovered document(s)	בוטלו {} מסמכים משוחזרים
-	Discord	Discord
 	Discretionary Hyphen	מקף מותנה
 	Discretionary Ligatures	ליגטורות רשותיות
 	Display	תצוגה
@@ -5829,10 +5828,7 @@ mark-style	Japanese	יפנית
 @msg	job {job} no longer applies: its document, image or image placement changed, so generate again	המשימה {job} כבר אינה רלוונטית: המסמך, התמונה או מיקום התמונה שלה השתנו, לכן יש ליצור שוב
 	Join	חיבור
 @msg	join needs open paths	חיבור דורש נתיבים פתוחים
-	Join Our Discord	הצטרפו ל-Discord שלנו
-	Join our Discord	הצטרפות ל־Discord שלנו
 	Join Point Text	חיבור טקסט נקודתי
-	Join the ArtCraft community on Discord (discord.gg/artcraft)	הצטרפו לקהילת ArtCraft ב-Discord (discord.gg/artcraft)
 	Join the lines of each paragraph	חיבור השורות של כל פסקה
 	Join to Open Path Ends	חיבור לקצוות נתיב פתוחים
 	Join Tool	כלי חיבור

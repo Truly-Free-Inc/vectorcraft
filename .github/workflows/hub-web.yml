@@ -1,0 +1,102 @@
+# The browser build for The Hub's Studio surface (Truly-Free-Inc fork): the steps of the shared
+# release workflow's `web` job (craft-fonts, low-memory wasm-bindgen, swap), run standalone on this
+# branch, with the packaged zip uploaded as an artifact. No signing secrets or other platforms.
+name: hub web build
+
+on:
+  push:
+    branches: [hub-studio]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hub-web-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    name: web build and package
+    timeout-minutes: 150
+    runs-on: ubuntu-latest
+    env:
+      CARGO_TERM_COLOR: always
+      CARGO_INCREMENTAL: 0
+      TRUNK_VERSION: 0.21.14
+      # Same craft-fonts commit as release.yml.
+      CRAFT_FONTS_REF: 16bbfc3d451fad51971ca3f2a28c1e69e279b67c
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: rust
+        uses: storytold/craft-common-actions/actions/rust-channel@main
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: step-security/dtolnay-rust-toolchain@8dd607977d06adf4ed49b190381e74c17a9dd25f # v1.0.0
+        with:
+          toolchain: ${{ steps.rust.outputs.toolchain }}
+          targets: ${{ steps.rust.outputs.targets }}
+          components: ${{ steps.rust.outputs.components }}
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: hub-web
+      - name: Install trunk
+        uses: storytold/craft-common-actions/actions/install-trunk@main
+        with:
+          trunk-version: ${{ env.TRUNK_VERSION }}
+      - name: Install wasm-bindgen with lower memory use
+        uses: storytold/craft-common-actions/actions/install-wasm-bindgen@main
+      - name: Check out craft-fonts
+        uses: storytold/craft-common-actions/actions/checkout-craft-fonts@main
+        with:
+          ref: ${{ env.CRAFT_FONTS_REF }}
+      - name: Check out craft-i18n
+        uses: storytold/craft-common-actions/actions/checkout-craft-i18n@main
+      - name: Add swap for the wasm build
+        uses: storytold/craft-common-actions/actions/add-swap@main
+      - name: Build and zip (with craft-fonts)
+        env:
+          CRAFT_FONTS_DIR: ${{ github.workspace }}/craft-fonts
+          CRAFT_FONTS_REQUIRED: "1"
+        run: packaging/web/package.sh
+      - name: List the zip
+        run: unzip -l dist/release/vectorcraft-web-*.zip
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: vectorcraft-web
+          path: dist/release/vectorcraft-web-*.zip
+          if-no-files-found: error
+          retention-days: 30
+
+  tests:
+    name: help-link tests
+    timeout-minutes: 120
+    runs-on: ubuntu-latest
+    env:
+      CARGO_TERM_COLOR: always
+      CARGO_INCREMENTAL: 0
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: rust
+        uses: storytold/craft-common-actions/actions/rust-channel@main
+      - uses: step-security/dtolnay-rust-toolchain@8dd607977d06adf4ed49b190381e74c17a9dd25f # v1.0.0
+        with:
+          toolchain: ${{ steps.rust.outputs.toolchain }}
+          components: ${{ steps.rust.outputs.components }}
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: hub-tests
+      - name: Check out craft-i18n
+        uses: storytold/craft-common-actions/actions/checkout-craft-i18n@main
+      - name: Add swap
+        uses: storytold/craft-common-actions/actions/add-swap@main
+      - name: Linux packages
+        run: sudo apt-get update && sudo apt-get install -y libxkbcommon-dev libwayland-dev libgtk-3-dev libasound2-dev libudev-dev libssl-dev pkg-config
+      - name: Engine help tests
+        run: cargo test -p vectorcraft-engine --lib -- cmd::help
+      - name: UI tests for the help links, menus and app bar
+        run: cargo test -p vectorcraft-ui-egui --lib -- community app::links nativemenu chrome::tests

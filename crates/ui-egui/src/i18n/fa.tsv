@@ -1798,7 +1798,6 @@ digits	Devanagari	دیوناگری
 	Discard White Overprint in Output	دور انداختن چاپ روی هم سفید در خروجی
 	Discard the embedded profile	دور انداختن نمایهٔ جاسازی‌شده
 @msgplural	Discarded {n} recovered document|Discarded {n} recovered documents	{n} سند بازیابی‌شده دور انداخته شد|{n} سند بازیابی‌شده دور انداخته شد
-	Discord	Discord
 	Discretionary Hyphen	خط‌تیرهٔ اختیاری
 	Discretionary Ligatures	لیگاتورهای اختیاری
 	Display	نمایش
@@ -3224,11 +3223,8 @@ mark-style	Japanese	ژاپنی
 @msg	JavaScript Files has no field `{field}`	فایل‌های JavaScript فیلد `{field}` را ندارد
 	JavaScript:	JavaScript:
 	Join	پیوستن
-	Join Our Discord	به Discord ما بپیوندید
 	Join Point Text	پیوستن متن نقطه‌ای
 	Join Tool	ابزار پیوستن
-	Join our Discord	به Discord ما بپیوندید
-	Join the ArtCraft community on Discord (discord.gg/artcraft)	به انجمن ArtCraft در Discord بپیوندید (discord.gg/artcraft)
 	Join the lines of each paragraph	پیوستن خطوط هر پاراگراف
 @msg	Join: a subpath went missing	پیوستن: یک زیرمسیر گم شد
 	Joins	اتصال‌ها
